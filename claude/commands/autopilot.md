@@ -254,6 +254,7 @@ this file says *spawn* or *re-spawn* a persona, do this:
 
    ```sh
    hc run --bg --name <cmd> --cwd "$PWD" --label trail.lane=autopilot \
+     --label herdr.space=<space> \
      -- claude "/<cmd> <DEV-N> AUTOPILOT-MODE — your full brief is in <brief path>; read it first and follow it." \
         --name <CMD> --allowedTools 'Bash(hc send:*)'
    ```
@@ -265,11 +266,14 @@ this file says *spawn* or *re-spawn* a persona, do this:
    `<cmd>` is the persona's dispatcher (`re`, `sa`, `sr`, `bd`, `ud`,
    `tm`, `tw`, `rm`), and it is also the name herdr shows for the stage.
    Names are unique among live terminals: if `hc run` reports the name
-   taken (another run's stage), use `<cmd>-<DEV-N number>`. Do **not**
-   add a `herdr.space` or `herdr.tab` label. Without them the stage is a
-   sub-agent of your own terminal: herdr lists it under your tab, where
-   a click shows it, and opens no extra tab that would only be named by
-   its number. `<n>` counts your spawns and names the brief and verdict
+   taken (another run's stage), use `<cmd>-<DEV-N number>`. `<space>` is
+   the `herdr.space` label in your own `hc get "$HC_TERMINAL_ID" --json`:
+   it opens the stage in its own tab of the space USER is watching, which
+   the `trail` mod names after the persona (`BD`) once the pin hook
+   labels it, as for every other persona tab. Leave the label out when
+   you have none; the stage then shows under your own tab. It stays your
+   child either way (no `--no-parent`), which steps 3 and 6 rely on.
+   `<n>` counts your spawns and names the brief and verdict
    files, so a re-spawn never reuses one. The session takes the permission mode and model
    USER's settings give any new session, the same as if USER had typed
    the command in a new tab. Every spawn is a new session, even a
@@ -296,7 +300,7 @@ this file says *spawn* or *re-spawn* a persona, do this:
    STOP reason tells USER to open one session in this repo and trust it.
 6. **Clean up** each child once its verdict is parsed:
    `hc kill <name>; hc rm <name>`, so the next stage can reuse the
-   name. Only ever a terminal you started (its `parent` is your
+   name and its tab closes. Only ever a terminal you started (its `parent` is your
    `HC_TERMINAL_ID`). USER's other terminals are not yours to touch.
 
 ## Triage — find the Stories in the tree (run once, before the spine)

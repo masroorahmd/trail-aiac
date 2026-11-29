@@ -754,8 +754,10 @@ up to `max_repair_iterations`.
 `herdr.autopilot_sessions: on` in `config.yaml` and the run started in
 a [herdr](https://herdr.dev) terminal, the orchestrator starts each
 persona stage as an interactive Claude Code session (named after its
-dispatcher, `bd`, and listed under the orchestrator's herdr tab) instead
-of an `Agent` subagent. The session opens with the
+dispatcher, `bd`) instead
+of an `Agent` subagent. The session opens in its own tab of the
+orchestrator's space, which the `trail` mod names `BD`, `TM`, … like
+any persona tab, and closes when the stage is done. It opens with the
 real `/<persona>` command and the brief in a file. Two things change.
 The pin hook gives each stage its own identity instead of the
 orchestrator's `*`, so the Plane identity guard checks every stage.
