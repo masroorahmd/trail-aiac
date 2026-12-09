@@ -12,13 +12,14 @@ plane_dir: "{{ stacks_dir }}/plane"
 plane_proxy_host_port: "127.0.0.1:8081"
 
 # Pin: matches the vendored compose derived from
-# https://github.com/makeplane/plane/tree/v1.4.0/deployments/cli/community
-plane_release: "v1.4.0"
+# https://github.com/makeplane/plane/tree/v1.5.1/deployments/cli/community
+plane_release: "v1.5.1"
 
-# MinIO has no semver tags upstream — pin the current stable RELEASE.
-# Note: MinIO appears to have stopped publishing to Docker Hub after
-# September 2025; this is the newest tag that actually resolves there.
-plane_minio_image: "minio/minio:RELEASE.2025-09-07T16-13-09Z"
+# S3-compatible object store. The `minio` org was removed from Docker
+# Hub, so upstream switched (v1.4.3) to `pgsty/silo`, a MinIO build that
+# reads the same `/export` volume and takes the same `server` command.
+# Same pin as upstream's v1.5.1 compose.
+plane_minio_image: "docker.io/pgsty/silo:RELEASE.2026-09-16T00-00-00Z"
 
 # Data-services versions are also pinned in templates/compose.yaml.j2:
 #   postgres:15.7-alpine

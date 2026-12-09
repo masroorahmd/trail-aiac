@@ -110,6 +110,22 @@ page-based, per-persona-MCP** design (0.1.0) to the current
   is the new one: a `<div>` in the echo is normalization, not a mangled
   write, and must not trigger a replacement work item — bodies are
   written once. (`claude/skills/plane-handover/SKILL.md`)
+- **Plane pinned to Community v1.5.1** (was v1.4.0). v1.4.3, v1.5.0
+  and v1.5.1 are mostly access-control fixes across the app, the
+  external REST API and published boards (incl. CVE-2026-135210), so
+  self-hosted instances should take them. Compose changes: bundled
+  object storage moves from the vanished `minio/minio` image to
+  `pgsty/silo` (same volume, same command, as upstream did in v1.4.3);
+  `live` gets `stop_grace_period: 30s`; and the two new client-IP knobs
+  are set for our two-proxy chain: `TRUSTED_PROXIES: private_ranges`
+  on plane-proxy and `NUM_PROXIES: 2` on the API, so per-IP sign-in
+  rate limits see the real client. Nothing in the Ansible ORM steps
+  or the MCP server touches what v1.5 locked down (label writes now
+  need a project admin, system fields and `created_by` are read-only
+  on update). Upgrade path as for v1.4.0 below; v1.5.0 adds three
+  migrations, v1.5.1 none.
+  (`ansible/roles/plane/defaults/main.yml`,
+  `ansible/roles/plane/templates/compose.yaml.j2`)
 - **Plane pinned to Community v1.4.0** (was v1.3.0). Upstream v1.4.0
   closes a large batch of coordinated security advisories — cross-
   workspace IDORs on project/member/estimate/asset endpoints, bot

@@ -1,5 +1,5 @@
-# Derived from makeplane/plane v1.4.0:
-# https://github.com/makeplane/plane/blob/v1.4.0/deployments/cli/community/docker-compose.yml
+# Derived from makeplane/plane v1.5.1:
+# https://github.com/makeplane/plane/blob/v1.5.1/deployments/cli/community/docker-compose.yml
 #
 # Local modifications from upstream:
 #   - Pinned APP_RELEASE and MinIO tag; other images already pinned upstream.
@@ -48,6 +48,11 @@ x-proxy-env: &proxy-env
   LISTEN_HTTPS_PORT: 443
   BUCKET_NAME: uploads
   SITE_ADDRESS: ":80"
+  # New in v1.5.0. plane-proxy only takes X-Forwarded-For from these
+  # sources. The outer Caddy reaches it over the docker `web` network or
+  # the loopback publish — a private address either way. Upstream's
+  # default (0.0.0.0/0) would trust a forged header from anyone.
+  TRUSTED_PROXIES: private_ranges
 
 x-mq-env: &mq-env
   RABBITMQ_HOST: plane-mq
@@ -79,6 +84,10 @@ x-app-env: &app-env
   # deliberately want webhooks to reach a specific internal host.
   WEBHOOK_ALLOWED_IPS: ""
   WEBHOOK_ALLOWED_HOSTS: ""
+  # New in v1.5.0 — hops in front of the API, used to find the client IP
+  # for per-IP sign-in rate limits: outer Caddy + plane-proxy = 2. Left
+  # empty, every user would share the outer proxy's IP and one rate limit.
+  NUM_PROXIES: 2
 
 services:
   web:
@@ -104,6 +113,7 @@ services:
       - web
 
   live:
+    stop_grace_period: 30s
     image: makeplane/plane-live:{{ plane_release }}
     restart: unless-stopped
     environment:
