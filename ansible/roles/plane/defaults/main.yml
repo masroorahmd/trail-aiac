@@ -15,6 +15,12 @@ plane_proxy_host_port: "127.0.0.1:8081"
 # https://github.com/makeplane/plane/tree/v1.5.1/deployments/cli/community
 plane_release: "v1.5.1"
 
+# Static-asset requests per client IP per minute that the web container
+# answers before it returns 429 (templates/web.Caddyfile.j2). Upstream
+# ships 300, which one cold SPA load (~370 chunks) already exceeds.
+# 0 drops the limit.
+plane_web_static_rate_limit: 3000
+
 # S3-compatible object store. The `minio` org was removed from Docker
 # Hub, so upstream switched (v1.4.3) to `pgsty/silo`, a MinIO build that
 # reads the same `/export` volume and takes the same `server` command.

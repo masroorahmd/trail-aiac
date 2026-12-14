@@ -93,6 +93,8 @@ services:
   web:
     image: makeplane/plane-frontend:{{ plane_release }}
     restart: unless-stopped
+    volumes:
+      - ./web.Caddyfile:/etc/caddy/Caddyfile:ro
     depends_on:
       - api
       - worker

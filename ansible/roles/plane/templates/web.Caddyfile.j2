@@ -1,0 +1,42 @@
+# Managed by ansible role `plane`. Replaces the Caddyfile baked into
+# makeplane/plane-frontend:{{ plane_release }}, which is identical except
+# for the rate limit.
+#
+# Upstream caps static assets at 300 requests per client IP per minute.
+# One cold load of the SPA fetches ~370 chunks, so the first visit after
+# a release (or a hard reload) runs into 429s and the page never renders.
+{
+	servers {
+		trusted_proxies static private_ranges
+	}
+
+	order rate_limit before file_server
+}
+
+:3000 {
+	root * /usr/share/caddy/html
+
+{% if plane_web_static_rate_limit | int > 0 %}
+	rate_limit {
+		zone static {
+			key {client_ip}
+			events {{ plane_web_static_rate_limit | int }}
+			window 1m
+		}
+	}
+
+{% endif %}
+	header {
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		X-XSS-Protection "1; mode=block"
+	}
+
+	try_files {path} /index.html
+	file_server
+
+	log {
+		output stdout
+		format console
+	}
+}

@@ -21,11 +21,27 @@
     mode: "0600"
   no_log: true
 
+- name: Render plane web Caddyfile
+  ansible.builtin.template:
+    src: web.Caddyfile.j2
+    dest: "{{ plane_dir }}/web.Caddyfile"
+    mode: "0644"
+  register: _plane_web_caddyfile
+
 - name: Ensure plane stack is up
   community.docker.docker_compose_v2:
     project_src: "{{ plane_dir }}"
     state: present
     pull: missing
+
+# compose only recreates a container when its definition changes, not
+# when a bind-mounted file does.
+- name: Restart plane web when its Caddyfile changed
+  community.docker.docker_compose_v2:
+    project_src: "{{ plane_dir }}"
+    services: [web]
+    state: restarted
+  when: _plane_web_caddyfile is changed
 
 # Block until Plane is actually serving — `docker_compose_v2` returns as
 # soon as containers are *created*, but the api container then sits in
