@@ -194,6 +194,13 @@ def main() -> None:
             persona_to_id[pname] = email_to_id[pemail]
     out["plane"]["members"]["by-persona"] = dict(sorted(persona_to_id.items()))
 
+    # Estimate points (T-shirt sizes etc.) have no endpoint on Plane
+    # Community's public API, so they cannot be fetched with a PAT. They
+    # come from config.yaml's plane.estimates.<PROJECT>.<value>: <uuid>
+    # instead and are merged into the project's entry below. config.yaml
+    # survives every refresh; a hand edit to the cache would not.
+    estimates_cfg = plane_cfg.get("estimates") or {}
+
     # Projects, states, labels, modules.
     projects = _unwrap(_get(client, f"/api/v1/workspaces/{workspace}/projects/"))
     proj_summary: list[str] = []
@@ -253,9 +260,18 @@ def main() -> None:
             "modules": dict(sorted((m.get("name"), m.get("id")) for m in modules if m.get("name") and m.get("id"))),
             "cycles": dict(sorted((c.get("name"), c.get("id")) for c in cycles if c.get("name") and c.get("id"))),
         }
+        if isinstance(estimates_cfg.get(ident), dict):
+            # Keep config order: it is the size order (XS … XXL).
+            out["plane"]["projects"][ident]["estimates"] = {
+                str(k): str(v) for k, v in estimates_cfg[ident].items()
+            }
         proj_summary.append(
             f"{ident}({len(states)}s/{len(labels)}l/{len(modules)}m/{len(cycles)}c)"
         )
+
+    for ident in estimates_cfg:
+        if ident not in out["plane"]["projects"]:
+            print(f"!! plane.estimates.{ident}: no such project — ignored", file=sys.stderr)
 
     cache_dir = dot / "cache"
     cache_dir.mkdir(parents=True, exist_ok=True)

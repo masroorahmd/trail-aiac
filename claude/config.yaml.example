@@ -481,6 +481,14 @@ plane:
     dev:      DEV                         # main development project (every engineering persona)
     hq:       HQ                          # General Manager's operational track (Behörden, Recht, Förderung, …)
     mkt:      MKT                         # Marketing Manager's website + brand + SEO track (OSS narrative + EE sales funnel)
+  # Optional. Estimate-point UUIDs per project, copied into the ID cache by
+  # plane-id-cache/refresh.py. Plane Community's public API cannot list
+  # them, so they live here — see the plane-id-cache skill for where to
+  # read them.
+  # estimates:
+  #   HQ:
+  #     XS: <uuid>
+  #     S:  <uuid>
 
 # Agent identities. The `email` field is each agent's Plane workspace login.
 # Replace `example.com` with your own domain (or use whatever email addresses

@@ -51,6 +51,11 @@ plane:
         "Sprint 1": <uuid>
         "Sprint 2": <uuid>
         # … one entry per cycle; refresh after the BA opens a new sprint
+      estimates:                # only when config.yaml lists them, see below
+        XS: <uuid>
+        S:  <uuid>
+        # … estimate-point value → UUID, for create/update_work_item's
+        #   `estimate_point`
     BIZ:
       id: <uuid>
       # … same shape
@@ -67,7 +72,8 @@ plane:
 ## When to read it (every persona, every turn)
 
 Whenever a persona needs to set or filter on `state`, `assignee`,
-`labels`, `parent_project`, `module`, or `cycle` in a Plane MCP call:
+`labels`, `parent_project`, `module`, `cycle`, or `estimate_point` in a
+Plane MCP call:
 
 1. Read `.claude/cache/plane-ids.yaml`.
 2. Look up the human name (e.g. `Backlog`, `Security`,
@@ -107,6 +113,24 @@ overwrites `.claude/cache/plane-ids.yaml`.
 
 Refresh is idempotent and cheap (≈10 HTTP calls). Re-run as often as
 useful.
+
+**Estimate points are the exception.** Plane Community's public API has
+no estimates endpoint, so a PAT cannot read them. `refresh.py` copies
+them from `config.yaml` instead:
+
+```yaml
+plane:
+  estimates:
+    HQ:              # project identifier
+      XS: <uuid>     # value → estimate-point UUID, in size order
+      S:  <uuid>
+```
+
+USER reads the UUIDs once from Plane's database (table
+`estimate_points`, filtered by the project's `estimate` id) or from the
+browser. When a project's estimate scale changes, update `config.yaml`;
+a refresh alone will not notice. A size missing from the cache is
+USER's to add — do not guess a UUID.
 
 ## Output of `refresh.py`
 
