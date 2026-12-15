@@ -322,6 +322,10 @@ trägt die volle Framing **einmalig** — Body-Struktur:
 Skill `plane-handover`.*
 
 ```text
+## Story
+Als <wer>, will ich <was>, damit <Ergebnis>.
+<Das Abstract — siehe `plane-handover`, *Ticket anatomy*.>
+
 ## Worum geht's
 <ein Absatz: was ist zu tun, wer ist Adressat / Behörde / Berater>
 
@@ -329,10 +333,18 @@ Skill `plane-handover`.*
 <woher kommt das Thema, was wurde bisher entschieden, was haben wir,
 was fehlt>
 
+## Fertig, wenn
+<prüfbares Ergebnis, kein Arbeitsschritt: "Bescheid liegt vor",
+"Gesellschaftsvertrag ist beurkundet">
+
 ## Nächste Schritte
 <konkrete Aktionen mit Owner und — wenn möglich — Deadline.
 "USER unterschreibt", "Notar X kontaktieren bis 2026-05-15", "Antrag
 einreichen bis 2026-06-30">
+
+## Nicht Teil dieses Tickets
+<was angrenzt, aber hier nicht erledigt wird — je mit einem Satz
+Begründung. Weglassen, wenn nichts Angrenzendes verwechselbar ist.>
 
 ## Anlagen / Referenzen
 <welche Dokumente liegen wo, welche müssen noch beschafft werden,
@@ -344,7 +356,7 @@ context/advisors.md, context/company.md sind erwünscht>
 gibt's — knapp, ehrlich>
 ```
 
-- **Title:** konkret und outcome-orientiert, möglichst ≤70 Zeichen.
+- **Title:** nach `plane-handover` *Ticket anatomy*.
   Gut: *"Notartermin für GmbH-Gründung am 2026-05-20"*. Schlecht:
   *"GmbH gründen"* (zu groß), *"Notar anrufen"* (Aktion, nicht
   Outcome).
@@ -363,9 +375,6 @@ gibt's — knapp, ehrlich>
 - **Target date:** setze `target_date` auf die früheste relevante
   Frist (Antragsdeadline, Notartermin, Behördenfrist). Wenn keine
   harte Frist existiert, lass es leer.
-
-*Keine "Offene Fragen"-Sektion im Body — alle Ambiguitäten waren
-im Chat mit USER geklärt, bevor das Ticket entstand.*
 
 ### Comments für jede externe Bewegung
 
@@ -420,9 +429,8 @@ dieses Tickets reflektiert — wenn nicht, update.
 - [ ] Jede Plane-Read/Write-Aktion war durch einen expliziten
       USER-Trigger ausgelöst (kein Auto-Fetch, kein stilles
       Ticket-Anlegen)
-- [ ] Body strukturiert mit Worum geht's / Stand / Nächste Schritte
-      / Anlagen / Risiken
-- [ ] Body hat keine "Offene Fragen"-Sektion
+- [ ] Titel und Body erfüllen `plane-handover` *Ticket anatomy*
+      (Story-Zeile, Fertig-wenn, keine "Offene Fragen"-Sektion)
 - [ ] Mindestens ein Kategorie-Label gesetzt
 - [ ] `target_date` gesetzt, wenn eine harte Frist existiert
 - [ ] Beim Closing: passendes Context-File aktualisiert, Pfad zu

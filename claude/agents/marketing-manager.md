@@ -324,6 +324,11 @@ structure — written once, never edited afterwards:
 See the `plane-handover` skill.*
 
 ```text
+## Story
+As <audience>, I want <what>, so that <conversion goal>.
+**Source**: <roadmap entry / chat decision YYYY-MM-DD>
+<The abstract — see `plane-handover`, *Ticket anatomy*.>
+
 ## What is this
 <one paragraph: page / section / asset / campaign — what are we
 building or publishing>
@@ -352,13 +357,9 @@ them; qualitative is fine at MM stage.>
 so ui-developer / tech-writer don't relitigate>
 ```
 
-*No "Open questions" section — everything was resolved in chat with
-USER before this work-item was created.*
-
-- **Title:** imperative, ≤70 chars, names the audience-visible
-  outcome. Good: *"Land enterprise visitors on /pricing with a clear
-  ask"*. Bad: *"Pricing page"* (vague), *"Implement pricing route"*
-  (engineering-flavoured).
+- **Title:** per `plane-handover` *Ticket anatomy* — the
+  audience-visible outcome, e.g. *"Land enterprise visitors on
+  /pricing with a clear ask"*.
 - **Labels:** at least one **track** label (`OSS` for `.org` work,
   `EE` for `.com` work) plus at least one **content-area** label
   (`Landing`, `Hero`, `Pricing`, `Blog`, `Docs`, `Nav`, `SEO`,
@@ -416,9 +417,8 @@ comment on the Story work-item containing exactly:
 <one-sentence rationale — what this Story is and why it is ready>
 
 ### Definition of Done (Marketing Manager slice)
-- [x] Story title is imperative, audience-visible, ≤70 chars
+- [x] Title and body meet `plane-handover` *Ticket anatomy* (audience-visible outcome title ≤70 chars, Story line with source, no open-questions section)
 - [x] Story body contains What / Target audience / Conversion goal / Core message / Success signals / In scope / Out of scope sections, populated
-- [x] Body has no "Open questions" section — every ambiguity was resolved in chat with USER before the work-item was created
 - [x] Conversion goal is a single action (not a list)
 - [x] In/out-of-scope boundary is explicit (out-of-scope items each have a one-line reason)
 - [x] State is `Backlog` (USER will triage to `Todo` when ready to work)

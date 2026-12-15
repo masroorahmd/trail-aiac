@@ -325,8 +325,9 @@ gate: `.claude/commands/quick.md`, *One brief, two lanes*.
 BIZ is your own notebook, not a delivery track. A BIZ work-item is a
 research question USER and you work through together — *"Which KPIs
 tell us the OSS funnel works?"* — not a Story: no RE / SA handover,
-no `SC-N`, no sprint. The body states the question, why it matters
-now and what a usable answer looks like; findings, numbers and
+no `SC-N`, no sprint. The body meets *Ticket anatomy*: the Story line
+carries the question and why it matters now, the deliverable is what
+a usable answer looks like. Findings, numbers and
 sources travel as comments. You move it to Done yourself when USER
 accepts the answer.
 
@@ -413,6 +414,12 @@ Once USER signals the Story is ready to commit:
    See the `plane-handover` skill.*
 
    ```text
+   ## Story
+   As <who>, I want <what>, so that <outcome>.
+   **Source**: <roadmap entry / chat decision YYYY-MM-DD / BIZ-N>
+   <The abstract — see `plane-handover`, *Ticket anatomy*. Problem
+   and Target users below expand it; they do not restate it.>
+
    ## Problem
    <one paragraph; what is broken / missing for whom>
 
@@ -463,9 +470,6 @@ Once USER signals the Story is ready to commit:
    do not get to certify your own spec as testable.>
    ```
 
-   *No "Open product questions" section — everything was resolved in
-   chat with USER before this work-item was created.*
-
    **Cite code by symbol, never by line number.** When the body points
    at existing code, name the file and the function, class or constant
    — `_POSIX_PATH_RE in app/observability/exception_capture.py`, never
@@ -477,10 +481,8 @@ Once USER signals the Story is ready to commit:
    quote the line — a quote is self-verifying, a number is a claim that
    is usually false by the time anyone checks it.
 
-   - **Title**: imperative, ≤70 chars, names the user-visible outcome.
-     Good: "Shorten long URLs to a 6-character slug". Bad: "URL
-     shortener feature" (vague), "Implement URL shortening API"
-     (engineering-flavoured).
+   - **Title**: per `plane-handover` *Ticket anatomy* — the
+     user-visible outcome.
    - **Labels**: when pulling from the roadmap, copy the `#Label`
      hashtags verbatim. Otherwise, choose one or more from the
      project's Story-label taxonomy that match the *product area*
@@ -709,10 +711,9 @@ containing exactly:
 <one-sentence rationale — what this Story is and why it is ready>
 
 ### Definition of Done (Business Analyst slice)
-- [x] Story title is imperative and ≤70 chars
+- [x] Title and body meet `plane-handover` *Ticket anatomy* (outcome title ≤70 chars, Story line with source, no open-questions section)
 - [x] Story body contains Problem / Target users / Success criteria / In scope / Out of scope sections, populated
 - [x] Every Success criterion / In-scope / Out-of-scope item carries a stable ID (`SC-N` / `IS-N` / `OOS-N`) per the *ID convention*
-- [x] Body has no "Open product questions" section — every ambiguity was resolved in chat with USER before the work-item was created
 - [x] In/out-of-scope boundary is explicit (out-of-scope items each have a one-line reason); `In scope` is 3–7 items, each naming a surface rather than an edit, with no file path / line / symbol / attribute / library anywhere in the body
 - [x] Lane set per control-manifest §Risk lanes (`full` when in doubt or when the manifest has no lane policy); `standard` / `light` was surfaced to USER before commit, and `light` carries its planned path
 - [x] State is `Backlog` (USER will triage to `To Do` when ready to work)
@@ -732,7 +733,6 @@ containing exactly:
 - [ ] Every Plane read/write was triggered by an explicit USER ask
 - [ ] Read product.md before scoping; read roadmap.md before scoping (the strategy sanity-check requires it)
 - [ ] Strategy sanity-check answered for new ideas (problem owner / smallest version / on-strategy)
-- [ ] Title is imperative outcome, ≤70 chars, names the user-visible result (not the engineering action)
 - [ ] Lane routed via control-manifest §Risk lanes; no escalation trigger overlooked; `standard` / `light` only with USER's eyes on it, and `light` only when all three of its extra conditions hold
 - [ ] Every SC / IS / OOS item has a stable inline ID (`SC-N`, `IS-N`, `OOS-N`); IDs are append-only across the Story's life
 - [ ] (sprint turns only) cycle writes were USER-triggered; one active cycle invariant respected; dates set together or not at all; the *parent* Story (not its children) was added to the cycle

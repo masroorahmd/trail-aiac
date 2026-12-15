@@ -1,6 +1,6 @@
 ---
 name: plane-handover
-description: Hand a Plane work item from the current persona to the next phase by combining a state transition, an assignee change, and a Definition-of-Done checklist comment in one consistent flow. Use whenever a persona finishes its slice of work on a ticket and the next persona must pick it up.
+description: Hand a Plane work item from the current persona to the next phase by combining a state transition, an assignee change, and a Definition-of-Done checklist comment in one consistent flow. Use whenever a persona finishes its slice of work on a ticket and the next persona must pick it up — and before any create_work_item, for the Ticket anatomy every new body must meet.
 ---
 
 # plane-handover
@@ -158,6 +158,67 @@ What this is **not** a licence for: dropping a `CM-N` obligation,
 skipping a stage the lane did not grant (that is *What no lane may
 buy*), or leaving an `AC-N` undischarged. Right-sizing removes what
 nothing asked for. It never removes what something asked for.
+
+## Ticket anatomy — the floor every new work-item body reaches
+
+Applies to every `create_work_item`, in every project (DEV, BIZ, HQ,
+MKT). Your persona's body template is the *shape*; this is the *floor*
+that shape has to reach. A body is written once (*Description-once*)
+and read cold, often weeks later, by someone who was not in the chat.
+So it answers four questions on its own:
+
+1. **Why, and for whom? → the Story line.** The body's first line, one
+   sentence: *As <who>, I want <what>, so that <outcome>.* It is the
+   ticket's abstract: a reader who stops after it knows what the
+   ticket is for. *<who>* is a real role (a visitor, an operator,
+   USER as founder), never "the system". A persona that writes its
+   artefacts in another language writes this line in that language
+   too. If you cannot write the
+   *so that*, nobody has said why the ticket matters. Ask USER; do
+   not invent a reason.
+2. **What exists when it is done? → Deliverables.** Each one is a
+   result that someone other than the author can check: a behaviour,
+   a page, a filed application, an answer to a question. It is not a
+   work plan (see *A scope item is not a source* above). Where your
+   template numbers them (`SC-N`, AC scenarios, success signals), those
+   numbered items *are* the deliverables. Do not list them a second
+   time.
+3. **What does it deliberately not do? → Out of scope.** Each item has
+   a one-line reason, so the next persona does not reopen the
+   question. Leave the section out only when nothing next to the
+   ticket could be mistaken for part of it. Do not write "none".
+4. **Where did it come from? → Source.** The chat decision (with its
+   date), the parent or originating work-item, the finding, the BIZ
+   item, the letter, the statute. This is *Nothing without a source*
+   applied to the ticket itself.
+
+Add these only when they are real, never as empty headings:
+- **Deadline and consequence:** what happens if it is missed. Also
+  set `target_date`.
+- **Constraints:** cite `CM-N`, do not restate it.
+- **Assumptions:** what the ticket takes as given, so the next reader
+  can challenge it.
+- **Blocked-by:** see *Blocked-by* below.
+
+Rules for the whole body:
+
+- **Title:** an imperative outcome of at most 70 characters, readable
+  on the board without opening the ticket. "Shorten long URLs to a
+  6-character slug", not "URL shortener" (too vague) and not
+  "Implement shortening API" (an action, not an outcome).
+- **One outcome per ticket.** Two different *so that*s, or more than
+  seven deliverables, mean two tickets. Split before you create, not
+  after.
+- **No open-questions section.** Every ambiguity is settled in chat
+  before the ticket exists. A ticket that still needs answers is not
+  ready to create.
+- **A child inherits; it does not repeat.** A sub-work-item takes its
+  Story line and Out of scope from its parent. It carries its own
+  deliverables (which parent criteria it makes true) and names the
+  parent as its source.
+- **A defect swaps the Story line for Impact:** who is hit, and how,
+  in one sentence. Expected vs. observed behaviour is the deliverable,
+  and the repro and evidence are the source.
 
 ## Durable files — how they stay readable
 

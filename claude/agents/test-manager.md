@@ -781,8 +781,9 @@ anything.
 - **State** `To Do`, **assignee USER**. Never assign it to a persona
   and never route it into the current run — nobody picks it up until
   USER decides it is worth doing.
-- **Body** (written once, description-once as always) — the finding,
-  the repro from a clean start, the evidence, which `AC-N`/step
+- **Body** (written once, description-once as always) — an *Impact*
+  line per `plane-handover` *Ticket anatomy*, the finding, the repro
+  from a clean start, the evidence, which `AC-N`/step
   exposed it, the originating Story ID, and **one line on why it is too
   large for the slice**. That last line is what stops a follow-up from
   becoming the place inconvenient rework goes to die.
